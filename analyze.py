@@ -10,6 +10,7 @@ import anthropic
 SCREENSHOT = "/tmp/screen-coach.png"
 RESPONSE_FILE = "/tmp/screen-coach-response.txt"
 CONTEXT_FILE = Path(__file__).parent / "context.json"
+AGENT_CONTEXT_FILE = Path.home() / ".screen-coach" / "agent-context.md"
 
 
 def main():
@@ -20,11 +21,18 @@ def main():
     if CONTEXT_FILE.exists():
         ctx = json.loads(CONTEXT_FILE.read_text())
 
-    # User profile is always included
+    # User profile (static baseline)
     user_profile = ctx.get("user_profile", "")
     # App-specific context layered on top
     app_context = ctx.get("app_contexts", {}).get(app_name, "")
-    context = f"{user_profile}\n\nCurrent app: {app_name}. {app_context}".strip()
+
+    # Live agent context — written by the user's AI agent (OpenClaw, Claude Code, etc.)
+    agent_context = ""
+    if AGENT_CONTEXT_FILE.exists():
+        agent_context = AGENT_CONTEXT_FILE.read_text().strip()
+
+    parts = [p for p in [agent_context, user_profile, f"Current app: {app_name}. {app_context}"] if p]
+    context = "\n\n".join(parts)
 
     # Read screenshot as base64
     img_path = Path(SCREENSHOT)
