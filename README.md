@@ -32,25 +32,28 @@ The installer will:
 - Check for Hammerspoon (installs via Homebrew if missing)
 - Check for Python 3 + anthropic SDK
 - Prompt for your API key and add it to `~/.zshrc`
+- **Ask what you do / what you're building** (this is how it gives relevant guidance, not just screen descriptions)
 - Install the Hammerspoon config (backs up your existing one)
 - Reload Hammerspoon
 
 ## Configuration
 
-Edit `~/.hammerspoon/screen-coach/context.json` to customize prompts per app:
+Edit `~/.hammerspoon/screen-coach/context.json`:
 
 ```json
 {
-  "default_context": "Help me with what's on screen.",
+  "user_profile": "I'm a product designer learning to code. Building a SaaS app in Next.js. Intermediate with Figma, beginner with React.",
   "app_contexts": {
-    "Terminal": "macOS terminal. I'm a developer. Be concise and technical.",
-    "Figma": "UI design in Figma. Help me with layout and components.",
-    "YourApp": "Your custom context here — tell the AI what you're doing and what kind of help you want."
+    "Terminal": "Building a Node.js API. Help me with shell commands and debugging.",
+    "Figma": "Designing a dashboard UI. Help me with layout and component decisions.",
+    "Code": "React + TypeScript. Reference specific files and suggest fixes."
   }
 }
 ```
 
-The key is the exact app name as macOS reports it. Check Activity Monitor if unsure.
+**`user_profile`** is sent with every request — this is what makes the guidance actually useful instead of just describing your screen. Tell it what you do, what you're building, and your skill level.
+
+**`app_contexts`** are optional per-app overrides that layer on top. Keys must match the exact app name as macOS reports it (check Activity Monitor if unsure).
 
 ## Manual Install
 
@@ -68,10 +71,11 @@ If you're an AI agent (OpenClaw, Claude Code, etc.) setting this up for your use
 
 1. Clone this repo somewhere persistent (e.g., `~/tools/screen-coach`)
 2. Ensure `ANTHROPIC_API_KEY` is in the user's shell environment
-3. Run `./install.sh` — it handles everything non-interactively if the key is already set
-4. After install, edit `~/.hammerspoon/screen-coach/context.json` to match the user's actual workflow (their apps, skill level, what they're working on)
-5. Verify: run `hs -c "hs.reload()"` — should see "Screen Coach" notification
-6. Test: the user presses Cmd+X and gets a response in the floating window
+3. Run `./install.sh` — if the key is already set, it only prompts for user profile
+4. **Critical:** Edit `~/.hammerspoon/screen-coach/context.json` and write a real `user_profile`. Without this, the tool just describes the screen. With it, it gives actionable guidance tailored to what the user is actually doing. Ask your user what they work on and write 2-3 sentences.
+5. Add any relevant `app_contexts` for their most-used apps
+6. Verify: run `hs -c "hs.reload()"` — should see "Screen Coach" notification
+7. Test: the user presses Cmd+X and gets a response in the floating window
 
 ## Cost
 

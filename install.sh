@@ -53,13 +53,34 @@ else
     echo "[OK] ANTHROPIC_API_KEY is set."
 fi
 
-# 5. Set up Hammerspoon config
+# 5. Collect user profile for context
+echo ""
+echo "Screen Coach needs to know about you to give useful guidance."
+echo "(You can edit this later in ~/.hammerspoon/screen-coach/context.json)"
+echo ""
+read -p "What do you do / what are you building? (1-2 sentences): " user_profile
+
+# 6. Set up Hammerspoon config
 mkdir -p "$HS_DIR"
 mkdir -p "$HS_SC_DIR"
 
 # Copy analyze.py and context.json to Hammerspoon directory
 cp "$REPO_DIR/analyze.py" "$HS_SC_DIR/analyze.py"
 cp "$REPO_DIR/context.json" "$HS_SC_DIR/context.json"
+
+# Write user profile into context.json
+if [ -n "$user_profile" ]; then
+    python3 -c "
+import json, sys
+with open('$HS_SC_DIR/context.json', 'r+') as f:
+    ctx = json.load(f)
+    ctx['user_profile'] = sys.argv[1]
+    f.seek(0)
+    json.dump(ctx, f, indent=2)
+    f.truncate()
+" "$user_profile"
+    echo "[OK] Profile saved."
+fi
 
 # Backup existing init.lua if present
 if [ -f "$HS_DIR/init.lua" ]; then

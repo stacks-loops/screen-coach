@@ -15,13 +15,16 @@ CONTEXT_FILE = Path(__file__).parent / "context.json"
 def main():
     app_name = sys.argv[1] if len(sys.argv) > 1 else "Unknown"
 
-    # Load per-app context
+    # Load context
     ctx = {}
     if CONTEXT_FILE.exists():
         ctx = json.loads(CONTEXT_FILE.read_text())
-    context = ctx.get("app_contexts", {}).get(
-        app_name, ctx.get("default_context", "Help me with what you see on screen.")
-    )
+
+    # User profile is always included
+    user_profile = ctx.get("user_profile", "")
+    # App-specific context layered on top
+    app_context = ctx.get("app_contexts", {}).get(app_name, "")
+    context = f"{user_profile}\n\nCurrent app: {app_name}. {app_context}".strip()
 
     # Read screenshot as base64
     img_path = Path(SCREENSHOT)
