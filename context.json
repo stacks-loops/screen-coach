@@ -1,0 +1,13 @@
+{
+  "default_context": "I'm working on my computer and need help with what's on screen. Give me the next steps.",
+  "app_contexts": {
+    "Safari": "Web browsing. Help me with what's on screen — reference specific elements, links, or buttons.",
+    "Finder": "File management in macOS Finder. Help me find or organize what I'm looking for.",
+    "Terminal": "macOS terminal. I'm a developer. Be concise and technical.",
+    "Code": "VS Code. I'm a developer. Be concise, reference specific files, tabs, and UI elements.",
+    "Xcode": "iOS/macOS development in Xcode. Help me with what I see — reference specific panels and menus.",
+    "Figma": "UI/UX design in Figma. Help me with layout, components, or design decisions based on what's on screen.",
+    "Excel": "Working in a spreadsheet. Help me with formulas, formatting, or data organization.",
+    "Photoshop": "Image editing in Photoshop. Reference specific tools, layers, and menu items."
+  }
+}
